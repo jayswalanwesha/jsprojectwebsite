@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dream Realty & Travel</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #f9f9f9;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* LOGIN PAGE */
+    #login-page {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, #007bff, #00c6ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 1s ease;
+    }
+
+    .login-box {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #007bff;
+      font-size: 1.8rem;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .login-box button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      width: 100%;
+      transition: 0.3s;
+    }
+
+    .login-box button:hover {
+      background: #0056b3;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* NAVBAR */
+    header {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+    }
+
+    nav h1 {
+      color: #007bff;
+      font-weight: 700;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #007bff;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: url #0000FF no-repeat center/cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+      padding: 0 20px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .hero button {
+      background: #007bff;
+      border: none;
+      padding: 12px 25px;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .hero button:hover {
+      transform: scale(1.05);
+      background: #0056b3;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 80px 5%;
+      text-align: center;
+    }
+
+    section h2 {
+      color: #007bff;
+      margin-bottom: 40px;
+      font-size: 2rem;
+      position: relative;
+    }
+
+    section h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: #007bff;
+      border-radius: 5px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      margin: 15px;
+      color: #333;
+    }
+
+    .card p {
+      margin: 0 15px 20px;
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      background: #007bff;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 2rem;
+      }
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="login-page">
+    <div class="login-box">
+      <h2>Login to travelwebsite</h2>
+      <input type="email" id="username" placeholder="Enter Email Address">
+      <input type="password" id="password" placeholder="Enter Password">
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <!-- MAIN WEBSITE -->
+  <header>
+    <nav>
+      <h1>DreamTrip travels</h1>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h2>Your Dream trip for best travel</h2>
+    <p>Explore premium real estate and luxury travel experiences around the globe.</p>
+    <button>Explore Now</button>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Dream trip Realty & Travel combines luxury real estate with bespoke travel experiences. Whether you're see your dream destination or planning a relaxing getaway, we bring elegance and comfort to every detail.</p>
+  </section>
+
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="content-grid">
+      <div class="card">
+        <img src="https://media.istockphoto.com/id/477372378/photo/travel-collage-world-images.jpg?s=612x612&w=0&k=20&c=f58flJv08W5A9NAn2t4XFmd8Z_T2UwNc8dPdK-xkxc8=">
+        <h3>best places to visit</h3>
+        <p>We help you find you a best and from iconic cities we bring closer to the world's most stunning travel spots.</p>
+      </div>
+      <div class="card">
+        <img src="https://i.ytimg.com/vi/OGlmcoj-k-4/maxresdefault.jpg">
+        <h3>Luxury Travel Planning</h3>
+        <p>Plan your holidays trip with our exclusive stays and real estate-backed experiences.</p>
+      </div>
+      <div class="card">
+        <img src="https://www.fabhotels.com/blog/wp-content/uploads/2019/09/Mussoorie1.jpg">
+        <h3>enjoy and stay best places</h3>
+        <p>Get the best place with our trusted real estate luxary and travel trip plans.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="destinations">
+    <h2>Top Destinations</h2>
+    <div class="content-grid">
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSy5JEsp01H7IgC9UjB0BYFfdx4hRLXq4EQRQ&s">
+        <h3>Maldives</h3>
+        <p>where the beach feels like heaven on earth.</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZHViYWl8ZW58MHx8MHx8fDA%3D">
+        <h3>Dubai</h3>
+        <p>A city of dreams ,luxury,and skyline wonders.</p>
+      </div>
+      <div class="card">
+        <img src="https://www.outlooktravelmag.com/media/bali-1-1679062958.profileImage.2x-scaled-webp.webp">
+        <h3>Bali</h3>
+        <p>The island where beauty meeta tranquillity.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <div class="content-grid">
+      <div class="card">
+        <h3>Email</h3>
+        <p>info@dreamstay.com</p>
+      </div>
+      <div class="card">
+        <h3>Phone</h3>
+        <p>+1 234 567 890</p>
+      </div>
+      <div class="card">
+        <h3>Location</h3>
+        <p>New York, USA</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 DreamStay Realty & Travel | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function login() {
+      // Get values
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      // Simple check — allow any non-empty credentials
+      if (username !== "" && password !== "") {
+        document.getElementById("login-page").style.display = "none";
+      } else {
+        alert("Please enter your email and password to continue!");
+      }
+    }
+  </script>
+</body>
+</html>
